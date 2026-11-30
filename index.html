@@ -179,6 +179,10 @@
   .hero-logo { transform: scale(1.3); transform-origin: center; }
   @media (max-width: 800px) { .hero-logo { transform: scale(1.2); transform-origin: center; } }
 
+  /* Keep the ZEROX and Fluffy boxes close together */
+  section#zerox { padding-bottom: 0; }
+  section#fluffy { padding-top: 24px; }
+
   footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: .88rem; }
 
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -291,15 +295,29 @@
       </div>
     </section>
 
+    <section id="zerox">
+      <div class="wrap row">
+        <p class="label reveal">Studio</p>
+        <div class="reveal">
+          <div class="fluffy-box">
+            <span class="fb-tag">Our game studio</span>
+            <h3>ZEROX GAME STUDIOS</h3>
+            <p>The game studio I created and own, where my games are developed. Use the Visit link to open the studio page in a new tab.</p>
+            <a class="fb-go" href="https://official-ev18.github.io/zerox_studio_game/" target="_blank" rel="noopener">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="fluffy">
       <div class="wrap row">
         <p class="label reveal">Project</p>
         <div class="reveal">
-          <p class="body" style="color:var(--muted);margin:0 0 28px;max-width:60ch;">Fluffy is my own project: a website built for developing a program.</p>
+          <p class="body" style="color:var(--muted);margin:0 0 28px;max-width:60ch;">Fluffy is our own product: a program for cleaning up your files and organizing them the smart way.</p>
           <div class="fluffy-box">
             <span class="fb-tag">Our own site</span>
             <h3>Fluffy</h3>
-            <p>A website for developing a program. Use the Visit link to open it in a new tab.</p>
+            <p>Our product that keeps your files tidy and easy to find. Use the Visit link to open Fluffy in a new tab.</p>
             <a class="fb-go" href="https://official-ev18.github.io/fluffy-original-/" target="_blank" rel="noopener">Visit ↗</a>
           </div>
         </div>
