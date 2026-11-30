@@ -12,11 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #131315;
-    --text: #FFFFFF;
-    --muted: #BDBDBD;
-    --line: #292929;
-    color-scheme: dark;
+    --bg: #F4F0E6;
+    --text: #0F0F11;
+    --muted: rgba(15,15,17,.72);
+    --line: rgba(15,15,17,.16);
+    color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -193,8 +193,9 @@
   section#fluffy { padding-top: 24px; }
 
   /* Logo: white artwork becomes ink on the light background */
-  html[data-theme="light"] { --bg: #F4F0E6; --text: #0F0F11; --muted: rgba(15,15,17,.72); --line: rgba(15,15,17,.16); color-scheme: light; }
-  html[data-theme="light"] .brand img, html[data-theme="light"] .hero-logo { filter: invert(1); mix-blend-mode: multiply; }
+  html[data-theme="dark"] { --bg: #131315; --text: #FFFFFF; --muted: #BDBDBD; --line: #292929; color-scheme: dark; }
+  .brand img, .hero-logo { filter: invert(1) brightness(1.2); mix-blend-mode: multiply; }
+  html[data-theme="dark"] .brand img, html[data-theme="dark"] .hero-logo { filter: none; mix-blend-mode: normal; }
 
   /* In-page settings view */
   .settings-view { position: fixed; inset: 0; z-index: 80; background: var(--bg); overflow-y: auto; display: none; animation: fade .4s ease both; }
@@ -208,6 +209,11 @@
   .sv-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: 640px; }
   .sv-row strong { display: block; font-weight: 500; font-size: 1.1rem; }
   .sv-row span { color: var(--muted); font-size: .95rem; }
+
+  /* Slightly bolder text */
+  body, p, li, label, td { font-weight: 500; }
+  h1, h2, h3, .quote, .sv-title { font-weight: 400; }
+  .sv-row strong { font-weight: 600; }
 
   footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: .88rem; }
 
@@ -232,7 +238,7 @@
     .sketch path { stroke-dashoffset: 0; }
   }
 </style>
-<script>try{if(localStorage.getItem('ev18-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+<script>try{if(localStorage.getItem('ev18-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
   <nav id="mainNav" aria-label="Main">
@@ -375,8 +381,8 @@
       <p class="label">Preferences</p>
       <h2 class="sv-title">Settings</h2>
       <div class="sv-row">
-        <div><strong>Light theme</strong><span>Switch between the dark and the cream color scheme.</span></div>
-        <label class="switch"><input type="checkbox" id="lightSwitch" aria-label="Light theme"><span class="knob"></span></label>
+        <div><strong>Dark theme</strong><span>Switch between the cream and the dark color scheme.</span></div>
+        <label class="switch"><input type="checkbox" id="lightSwitch" aria-label="Dark theme"><span class="knob"></span></label>
       </div>
     </div>
   </section>
@@ -476,14 +482,14 @@
   document.getElementById('settingsBack').addEventListener('click', closeSettings);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSettings(); });
   var lightSwitch = document.getElementById('lightSwitch');
-  lightSwitch.checked = document.documentElement.getAttribute('data-theme') === 'light';
+  lightSwitch.checked = document.documentElement.getAttribute('data-theme') === 'dark';
   lightSwitch.addEventListener('change', function () {
     if (lightSwitch.checked) {
-      document.documentElement.setAttribute('data-theme', 'light');
-      try { localStorage.setItem('ev18-theme', 'light'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('ev18-theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.removeAttribute('data-theme');
-      try { localStorage.setItem('ev18-theme', 'dark'); } catch (e) {}
+      try { localStorage.setItem('ev18-theme', 'light'); } catch (e) {}
     }
   });
   if (location.hash === '#settings') openSettings();
