@@ -161,12 +161,21 @@
 
   /* Side drawer menu (slides in from the right) */
   header .wrap { position: relative; }
+  .sp-title { margin: 0 0 14px; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+  .sp-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; color: var(--text); font-size: 1rem; }
+  .switch { position: relative; width: 46px; height: 26px; flex: none; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+  .switch .knob { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 999px; background: transparent; transition: background .35s ease, border-color .35s ease; }
+  .switch .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); transition: transform .4s cubic-bezier(.22,.61,.36,1), background .35s ease; }
+  .switch input:checked + .knob { background: var(--text); border-color: var(--text); }
+  .switch input:checked + .knob::after { transform: translateX(20px); background: var(--bg); }
+  .switch input:focus-visible + .knob { outline: 1px solid var(--text); outline-offset: 3px; }
   .burger { display: flex; align-items: center; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--text); position: relative; z-index: 60; }
   .burger path { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .35s ease; }
   .burger[aria-expanded="true"] .l1 { transform: translateY(7px) rotate(42deg); }
   .burger[aria-expanded="true"] .l2 { opacity: 0; }
   .burger[aria-expanded="true"] .l3 { transform: translateY(-7px) rotate(-42deg); }
-  nav#mainNav { position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 86%); height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 0 40px; background: #131315; -webkit-backdrop-filter: none; backdrop-filter: none; border-left: 0; z-index: 55; transform: translateX(100%); visibility: hidden; transition: transform .55s cubic-bezier(.22,.61,.36,1), visibility .55s; }
+  nav#mainNav { position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 86%); height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 0 40px; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; border-left: 0; z-index: 55; transform: translateX(100%); visibility: hidden; transition: transform .55s cubic-bezier(.22,.61,.36,1), visibility .55s; }
   nav#mainNav.open { transform: none; visibility: visible; }
   .menu-close { position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; padding: 8px; background: none; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); }
   .menu-close path { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; transition: stroke-width .3s ease, opacity .3s ease; }
@@ -182,6 +191,23 @@
   /* Keep the ZEROX and Fluffy boxes close together */
   section#zerox { padding-bottom: 0; }
   section#fluffy { padding-top: 24px; }
+
+  /* Logo: white artwork becomes ink on the light background */
+  html[data-theme="light"] { --bg: #F4F0E6; --text: #0F0F11; --muted: rgba(15,15,17,.72); --line: rgba(15,15,17,.16); color-scheme: light; }
+  html[data-theme="light"] .brand img, html[data-theme="light"] .hero-logo { filter: invert(1); mix-blend-mode: multiply; }
+
+  /* In-page settings view */
+  .settings-view { position: fixed; inset: 0; z-index: 80; background: var(--bg); overflow-y: auto; display: none; animation: fade .4s ease both; }
+  .settings-view.open { display: block; }
+  .sv-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+  .sv-back { background: none; border: 0; color: var(--muted); font: inherit; font-size: .95rem; cursor: pointer; padding: 6px 0; transition: color .3s ease; }
+  .sv-back:hover { color: var(--text); }
+  .sv-brand { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 1.2rem; }
+  .sv-body { max-width: 1080px; margin: 0 auto; padding: 96px 28px 120px; }
+  .sv-title { font-family: "Fraunces", Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 56px; }
+  .sv-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: 640px; }
+  .sv-row strong { display: block; font-weight: 500; font-size: 1.1rem; }
+  .sv-row span { color: var(--muted); font-size: .95rem; }
 
   footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: .88rem; }
 
@@ -206,6 +232,7 @@
     .sketch path { stroke-dashoffset: 0; }
   }
 </style>
+<script>try{if(localStorage.getItem('ev18-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 </head>
 <body>
   <nav id="mainNav" aria-label="Main">
@@ -213,8 +240,8 @@
         <a href="#about">About</a>
         <a href="#approach">Approach</a>
         <a href="#contact">Contact</a>
-        
-      </nav>
+        <a href="#settings" data-open-settings>Settings</a>
+  </nav>
   <header>
     <div class="wrap">
       <a class="brand" href="#top"><img src="https://i.ibb.co/d4NGt5nV/ev18-logo.png" alt="EV18 ship logo">EV18</a>
@@ -339,6 +366,21 @@
     </section>
   </main>
 
+  <section class="settings-view" id="settingsView" aria-label="Settings">
+    <div class="sv-top">
+      <button class="sv-back" type="button" id="settingsBack">&larr; Back</button>
+      <span class="sv-brand">EV18</span>
+    </div>
+    <div class="sv-body">
+      <p class="label">Preferences</p>
+      <h2 class="sv-title">Settings</h2>
+      <div class="sv-row">
+        <div><strong>Light theme</strong><span>Switch between the dark and the cream color scheme.</span></div>
+        <label class="switch"><input type="checkbox" id="lightSwitch" aria-label="Light theme"><span class="knob"></span></label>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       <span>Art &amp; Creativity by Mohammad Hossein EV18</span>
@@ -416,6 +458,35 @@
     document.querySelectorAll('img[src*="i.ibb.co"]').forEach(function (img) { img.src = iranLogo; });
     document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.href = iranLogo; });
   })();
+  var settingsView = document.getElementById('settingsView');
+  function openSettings() {
+    settingsView.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    mainNav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  function closeSettings() {
+    settingsView.classList.remove('open');
+    document.body.style.overflow = '';
+    if (location.hash === '#settings') history.replaceState(null, '', location.pathname + location.search);
+  }
+  document.querySelectorAll('[data-open-settings]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openSettings(); history.replaceState(null, '', '#settings'); });
+  });
+  document.getElementById('settingsBack').addEventListener('click', closeSettings);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSettings(); });
+  var lightSwitch = document.getElementById('lightSwitch');
+  lightSwitch.checked = document.documentElement.getAttribute('data-theme') === 'light';
+  lightSwitch.addEventListener('change', function () {
+    if (lightSwitch.checked) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      try { localStorage.setItem('ev18-theme', 'light'); } catch (e) {}
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('ev18-theme', 'dark'); } catch (e) {}
+    }
+  });
+  if (location.hash === '#settings') openSettings();
 })();
 </script>
 </body>
